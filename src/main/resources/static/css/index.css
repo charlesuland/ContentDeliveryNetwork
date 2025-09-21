@@ -1,0 +1,48 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Archivo', sans-serif;
+    min-height: 100dvh;
+    width: 100vw;
+    background-color: #f4f5f8;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.header {
+    margin: 150px auto;
+}
+
+.music-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.music-content-container {
+    display: flex;
+
+}
+
+.song-container {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.song-title {
+    display: flex;
+    gap: 20px;
+}
+
+.song-buttons {
+    display: flex;
+    justify-content: space-evenly;
+}
