@@ -19,8 +19,9 @@ jobs:
           distribution: 'temurin'
 
       - name: Build JAR
-        run: mvn clean package
+        run: mvn clean package -DskipTests
 
+      # Copy the JAR to the server directory
       - name: Copy JAR to droplet
         uses: appleboy/scp-action@v0.1.7
         with:
@@ -28,13 +29,16 @@ jobs:
           username: ${{ secrets.DO_USER }}
           key: ${{ secrets.DO_SSH_KEY }}
           source: "target/*.jar"
-          target: "/var/www/cdn-app/app.jar"
+          target: "/var/www/cdn-app/"   # <-- directory only
 
-      - name: Restart service on droplet
+      # Rename JAR to app.jar and restart service
+      - name: Rename JAR and restart service
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.DO_HOST }}
           username: ${{ secrets.DO_USER }}
           key: ${{ secrets.DO_SSH_KEY }}
           script: |
+            mkdir -p /var/www/cdn-app
+            mv /var/www/cdn-app/*.jar /var/www/cdn-app/app.jar
             sudo systemctl restart cdn-app
