@@ -41,5 +41,5 @@ jobs:
           script: |
             mkdir -p /var/www/cdn-app
             rm /var/www/cdn-app/app.jar
-            cp /var/www/cdn-app/*.jar /var/www/cdn-app/app.jar
+            cp /var/www/cdn-app/target/*.jar /var/www/cdn-app/app.jar
             sudo systemctl restart cdn-app
