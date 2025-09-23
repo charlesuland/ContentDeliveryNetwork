@@ -40,5 +40,6 @@ jobs:
           key: ${{ secrets.DO_SSH_KEY }}
           script: |
             mkdir -p /var/www/cdn-app
-            mv /var/www/cdn-app/*.jar /var/www/cdn-app/app.jar
+            rm /var/www/cdn-app/app.jar
+            cp /var/www/cdn-app/target/*.jar /var/www/cdn-app/app.jar
             sudo systemctl restart cdn-app
